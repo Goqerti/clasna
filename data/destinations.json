@@ -1,0 +1,16 @@
+[
+  {
+    "id": "dest1759214710571",
+    "name": "Quba",
+    "description": "Quba – əzəmətli Qafqaz dağlarına açılan qapıdır. Ekoturizm və açıq hava fəaliyyətlərinə üstünlük verənlər üçün Quba mükəmməl seçimdir.",
+    "image": "/uploads/1759214710551-quba.jpg",
+    "mapImage": "/uploads/1759214710567-xeritequba.png"
+  },
+  {
+    "id": "dest1759214401551",
+    "name": "Bakı",
+    "description": "Qədimlik ilə müasirliyin vəhdəti olan Bakıya xoş gəlmişsiniz. Küləklər şəhəri Bakıda səmalara ucalan Alov Qüllələri, YUNESKO-nun dünya mədəni irsi siyahısına salınmış İçərişəhər, onlarla tarixi və mədəni abidələr və daha çox maraqlı məqamlar hər kəsi gözləyir.",
+    "image": "/uploads/1759214401534-baku.jpg",
+    "mapImage": "/uploads/1759214401546-xeritebaku.png"
+  }
+]

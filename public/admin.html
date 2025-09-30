@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel — Clasna Travel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark py-3">
+    <div class="container">
+      <a class="navbar-brand" href="/">Clasna Travel</a>
+    </div>
+  </nav>
+
+  <main class="py-5">
+    <div class="container">
+      <h1>Admin Panel</h1>
+      <p class="text-muted">Redaktoru aktivləşdirmək üçün admin şifrəsini daxil edin.</p>
+
+      <form id="loginForm" class="row g-3 mb-4">
+        <div class="col-md-4">
+          <input id="adminPass" class="form-control" placeholder="Admin şifrəsi" type="password" required>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-primary">Aktivləşdir</button>
+        </div>
+      </form>
+
+      <div id="adminArea" style="display:none">
+        <div class="mb-4 border-bottom pb-3">
+            <button id="showTourFormBtn" class="btn btn-primary">Tur Əlavə Et</button>
+            <button id="showCarFormBtn" class="btn btn-secondary">Avtomobil Əlavə Et</button>
+            <button id="showDestinationFormBtn" class="btn btn-secondary">Məkan Əlavə Et</button>
+            <button id="showSubmissionsBtn" class="btn btn-secondary">Avto Müraciətləri</button>
+            <button id="showContactsBtn" class="btn btn-secondary">Əlaqə Mesajları</button>
+        </div>
+
+        <form id="tourForm" class="row g-3">
+          <h4>Yeni Tur Əlavə Et</h4>
+          <div class="col-md-6"><input name="title" class="form-control" placeholder="Başlıq" required></div>
+          <div class="col-md-3"><input name="location" class="form-control" placeholder="Məkan"></div>
+          <div class="col-md-3"><input name="duration" class="form-control" placeholder="Müddət"></div>
+          <div class="col-md-3"><input name="price" type="number" class="form-control" placeholder="Qiymət"></div>
+          <div class="col-md-9">
+            <label for="tourImage" class="form-label">Tur Şəkli (1 ədəd)</label>
+            <input name="imageFile" type="file" class="form-control" id="tourImage" accept="image/*">
+          </div>
+          <div class="col-12"><input name="short" class="form-control" placeholder="Qısa təsvir"></div>
+          <div class="col-12"><textarea name="details" rows="6" class="form-control" placeholder="Tam təsvir"></textarea></div>
+          <div class="col-12 text-end"><button class="btn btn-success">Turu Əlavə Et</button></div>
+        </form>
+
+        <form id="carForm" class="row g-3" style="display:none;">
+            <h4>Yeni Avtomobil Əlavə Et</h4>
+            <div class="col-md-12">
+                <input name="title" class="form-control" placeholder="Avtomobilin adı (Məs: Hyundai Elantra)" required>
+            </div>
+            <div class="col-md-12">
+                <label for="carImages" class="form-label">Avtomobil Şəkilləri (maks. 5)</label>
+                <input name="images" type="file" class="form-control" id="carImages" multiple accept="image/*">
+            </div>
+            <div class="col-12 text-end">
+                <button class="btn btn-success">Avtomobili Əlavə Et</button>
+            </div>
+        </form>
+
+        <form id="destinationForm" class="row g-3" style="display:none;">
+            <h4>Yeni Məkan Əlavə Et</h4>
+            <div class="col-md-12"><input name="name" class="form-control" placeholder="Məkanın Adı (Məs: Bakı)" required></div>
+            <div class="col-12"><textarea name="description" rows="3" class="form-control" placeholder="Açıqlama mətni"></textarea></div>
+            <div class="col-md-6">
+                <label for="destImage" class="form-label">Əsas Şəkil</label>
+                <input name="image" type="file" class="form-control" id="destImage" accept="image/*" required>
+            </div>
+            <div class="col-md-6">
+                <label for="destMapImage" class="form-label">Xəritə Şəkli (PNG)</label>
+                <input name="mapImage" type="file" class="form-control" id="destMapImage" accept="image/png">
+            </div>
+            <div class="col-12 text-end"><button class="btn btn-success">Məkanı Əlavə Et</button></div>
+        </form>
+
+        <div id="submissionsView" style="display:none;">
+            <h4>Avtomobil Kirayəsi Müraciətləri</h4>
+            <div id="booking-list" class="list-group"></div>
+        </div>
+        
+        <div id="contactsView" style="display:none;">
+            <h4>Əlaqə Forması Mesajları</h4>
+            <div id="contact-list" class="list-group"></div>
+        </div>
+
+        <div id="adminMsg" class="mt-3"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      © Clasna Travel
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
